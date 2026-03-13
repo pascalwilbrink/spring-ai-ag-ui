@@ -39,8 +39,8 @@ var agent = SpringAIAgent.builder()
 
 ```xml
 <dependency>
-    <groupId>com.ag-ui.community</groupId>
-    <artifactId>spring-ai</artifactId>
+    <groupId>org.springaicommunity</groupId>
+    <artifactId>spring-ai-ag-ui</artifactId>
     <version>1.0.1</version>
 </dependency>
 ```
