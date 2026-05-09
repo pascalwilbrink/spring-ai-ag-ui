@@ -9,6 +9,7 @@ import org.springframework.ai.util.json.JsonParser;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class StateTool {
 
@@ -25,7 +26,9 @@ public class StateTool {
 
     @Tool(description = "Update the current state", returnDirect = true)
     void updateState(@ToolParam(description = "The new state as a json string. Use the same keys as the existing state") final String stateJson) {
-        var stateMap = JsonParser.fromJson(stateJson, HashMap.class);
+        @SuppressWarnings("unchecked")
+        Map<String, Object> stateMap =
+            (Map<String, Object>) JsonParser.fromJson(stateJson, HashMap.class);
 
         var state = new State(stateMap);
 
