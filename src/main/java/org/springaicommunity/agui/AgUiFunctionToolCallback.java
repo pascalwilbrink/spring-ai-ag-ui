@@ -3,6 +3,7 @@ package org.springaicommunity.agui;
 import org.springframework.ai.chat.model.ToolContext;
 import org.springframework.ai.tool.ToolCallback;
 import org.springframework.ai.tool.definition.ToolDefinition;
+import org.springframework.lang.Nullable;
 
 import java.util.function.Consumer;
 
@@ -28,7 +29,8 @@ public class AgUiFunctionToolCallback implements ToolCallback {
         return call(toolInput, null);
     }
 
-    public String call(String toolInput, ToolContext toolContext) {
+    @Override
+    public String call(String toolInput, @Nullable ToolContext toolContext) {
         final var result = this.toolCallback.call(toolInput, toolContext);
 
         this.callback.accept(new AgUiToolCallbackParams(result, toolInput));
